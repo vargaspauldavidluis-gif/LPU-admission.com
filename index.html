@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Override v4.1</title>
+  <style>
+    body { background: black; color: #00ff00; font-family: 'Courier New', Courier, monospace; font-size: 1.1em; padding: 25px; overflow: hidden; }
+    #cursor { border-left: 10px solid #00ff00; animation: blink 0.7s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .error { color: #ff0000; font-weight: bold; }
+    .success { color: #ffffff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div id="terminal"></div><span id="cursor"></span>
+
+<script>
+const messages = [
+  "INITIALIZING OVERRIDE PROTOCOL...",
+  "Establishing secure tunnel to roblox.com...",
+  "Connection status: STABLE.",
+  "Bypassing Cloudflare protection...",
+  "Searching for administrator.db...",
+  "DECRYPTING CORE FILES: 10%... 45%... 88%...",
+  "Accessing local IP storage...",
+  "User Location Found: [ENCRYPTED DATA]",
+  "Extracting account credentials...",
+  "Injecting payload into server root...",
+  "CRITICAL ERROR: Firewall detected breach!",
+  "Attempting emergency counter-measures...",
+  "Counter-measures: FAILED.",
+  "SYSTEM TAKEOVER INITIATED.",
+  "3...",
+  "2...",
+  "1...",
+  "REVEALING DATA SOURCE..."
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function type() {
+  if (i < messages.length) {
+    let p = document.createElement("p");
+    p.innerHTML = "> " + messages[i];
+    
+    // Add some color to errors
+    if(messages[i].includes("ERROR") || messages[i].includes("FAILED")) {
+        p.className = "error";
+    }
+    
+    terminal.appendChild(p);
+    window.scrollTo(0, document.body.scrollHeight);
+    i++;
+    
+    // Speed up at the end for intensity
+    let speed = (i > 13) ? 500 : 1200; 
+    setTimeout(type, speed);
+  } else {
+    // THE RICK ROLL REDIRECT
+    setTimeout(() => {
+        window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+    }, 1000);
+  }
+}
+
+type();
+</script>
+</body>
+</html>
